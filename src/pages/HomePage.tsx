@@ -1,9 +1,12 @@
-export default function HomePage() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-black text-white">
-      <h1 className="text-6xl font-bold text-red-500">CineSpoilerS</h1>
+import { useEffect } from "react";
+import { movieService } from "@/services/movie.service";
 
-      <p className="mt-4 text-zinc-400">Buy movie tickets online</p>
-    </main>
-  );
+export default function HomePage() {
+  useEffect(() => {
+    movieService.getPopularMovies().then((data) => {
+      console.log("Movies:", data);
+    });
+  }, []);
+
+  return <div className="min-h-screen bg-black text-white">CineSpoilerS</div>;
 }
